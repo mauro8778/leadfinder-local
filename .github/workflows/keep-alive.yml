@@ -1,0 +1,14 @@
+name: Keep Alive (Business Hours)
+
+on:
+  schedule:
+    # Lunes a Viernes de 10:00 a 17:00 ART (13:00 a 19:59 UTC), cada 14 minutos
+    - cron: '*/14 13-19 * * 1-5'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping app
+        run: curl -fsS --max-time 60 "https://leadfinder-local.onrender.com/" > /dev/null || true
