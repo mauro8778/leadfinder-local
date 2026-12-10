@@ -44,3 +44,5 @@ next-env.d.ts
 *.sqlite3
 *.db
 
+
+AGENTS.md
